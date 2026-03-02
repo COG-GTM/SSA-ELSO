@@ -1,0 +1,6 @@
+@ELSO.Modernized.Web_HostAddress = http://localhost:5095
+
+GET {{ELSO.Modernized.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
