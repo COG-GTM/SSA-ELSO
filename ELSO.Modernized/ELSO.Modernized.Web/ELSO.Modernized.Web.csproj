@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ELSO.Modernized.Services\ELSO.Modernized.Services.csproj" />
+    <ProjectReference Include="..\ELSO.Modernized.Data\ELSO.Modernized.Data.csproj" />
+    <ProjectReference Include="..\ELSO.Modernized.Model\ELSO.Modernized.Model.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
