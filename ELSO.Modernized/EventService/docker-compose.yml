@@ -1,0 +1,51 @@
+# ============================================================================
+# EventService docker-compose — API + SQL Server 2022
+# ============================================================================
+version: "3.9"
+
+services:
+  eventservice-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eventservice-api
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__EventServiceDb=Server=sql-server;Database=ELSO;User Id=sa;Password=${SA_PASSWORD:-YourStrong!Passw0rd};TrustServerCertificate=True;Encrypt=True;
+    depends_on:
+      sql-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - eventservice-network
+
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: eventservice-sql
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD:-YourStrong!Passw0rd}
+      - MSSQL_PID=Developer
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -Q "SELECT 1" -C -b -o /dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - eventservice-network
+
+volumes:
+  sqldata:
+    driver: local
+
+networks:
+  eventservice-network:
+    driver: bridge
