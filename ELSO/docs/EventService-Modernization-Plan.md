@@ -814,7 +814,7 @@ builder.Services.AddHttpLogging(options =>
 | 5.2  | Replace Application Insights 2.0                                                  | Implement OpenTelemetry with OTLP exporter (or modern App Insights SDK)   |
 | 5.3  | Configure structured logging                                                       | JSON-formatted logs to centralized log aggregation                        |
 | 5.4  | Set up metrics                                                                     | Request rate, latency (p50/p95/p99), error rate, DB connection pool       |
-| 5.5  | Create dashboards                                                                  | Grafana or equivalent for service health visibility                       |
+| 5.5  | Create dashboards                                                                  | Datadog dashboards for service health visibility (org standard tooling)   |
 | 5.6  | Configure alerting                                                                 | Alert on error rate > threshold, latency degradation, health check failure|
 | 5.7  | Run STIG compliance scan                                                           | Validate all applicable STIG controls pass                                |
 | 5.8  | Performance/load testing                                                           | Verify response times under expected load                                 |
